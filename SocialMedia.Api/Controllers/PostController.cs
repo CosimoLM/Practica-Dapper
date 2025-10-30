@@ -276,5 +276,85 @@ namespace SocialMedia.Api.Controllers
             return NoContent();
         }
         #endregion
+
+        #region Tarea
+        [HttpGet("dapper/usuarios-sin-comentarios")]
+        public async Task<IActionResult> GetUsuariosSinComentariosAsync()
+        {
+            try
+            {
+                var result = await _postService.GetUsuariosSinComentariosAsync();
+                var response = new ApiResponse<IEnumerable<UserDto>>(result);
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = ex.Message });
+            }
+        }
+
+        [HttpGet("dapper/comentarios-recientes-usuarios-mayores")]
+        public async Task<IActionResult> GetComentariosRecientesUsuariosMayoresAsync()
+        {
+            try
+            {
+                var result = await _postService.GetComentariosRecientesUsuariosMayoresAsync();
+                var response = new ApiResponse<IEnumerable<CommentDto>>(result);
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = ex.Message });
+            }
+        }
+
+        [HttpGet("dapper/posts-sin-comentarios-activos")]
+        public async Task<IActionResult> GetPostsSinComentariosDeUsuariosActivosAsync()
+        {
+            try
+            {
+                var result = await _postService.GetPostsSinComentariosDeUsuariosActivosAsync();
+                var response = new ApiResponse<IEnumerable<PostDto>>(result);
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = ex.Message });
+            }
+        }
+
+        
+
+        [HttpGet("dapper/posts-comentarios-menores")]
+        public async Task<IActionResult> GetPostsConComentariosDeMenoresAsync()
+        {
+            try
+            {
+                var result = await _postService.GetPostsConComentariosDeMenoresAsync();
+                var response = new ApiResponse<IEnumerable<PostMenores>>(result);
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = ex.Message });
+            }
+        }
+
+        [HttpGet("dapper/densidad-comentarios-dia")]
+        public async Task<IActionResult> GetDensidadComentariosPorDiaAsync()
+        {
+            try
+            {
+                var result = await _postService.GetDensidadComentariosPorDiaAsync();
+                var response = new ApiResponse<IEnumerable<DensidadComentarios>>(result);
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = ex.Message });
+            }
+        }
+
+        #endregion
     }
 }

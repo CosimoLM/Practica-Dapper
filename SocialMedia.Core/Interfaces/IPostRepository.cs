@@ -1,5 +1,6 @@
 ﻿using SocialMedia.Core.CustomEntities;
 using SocialMedia.Core.Entities;
+using SocialMedia.Infrastructure.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,6 +14,12 @@ namespace SocialMedia.Core.Interfaces
         Task<IEnumerable<Post>> GetAllPostByUserAsync(int idUser);
         Task<IEnumerable<Post>> GetAllPostDapperAsync(int limit = 10);
         Task<IEnumerable<PostComentariosUsersResponse>> GetPostCommentUserAsync();
+        Task<IEnumerable<UserDto>> GetUsuariosSinComentariosAsync();
+        Task<IEnumerable<CommentDto>> GetComentariosRecientesUsuariosMayoresAsync();
+        Task<IEnumerable<PostDto>> GetPostsSinComentariosDeUsuariosActivosAsync();
+        Task<IEnumerable<PostMenores>> GetPostsConComentariosDeMenoresAsync();
+        Task<IEnumerable<DensidadComentarios>> GetDensidadComentariosPorDiaAsync();
+
         //Task<Post> GetPostAsync(int id);
         //Task InsertPostAsync(Post post);
         //Task UpdatePostAsync(Post post);

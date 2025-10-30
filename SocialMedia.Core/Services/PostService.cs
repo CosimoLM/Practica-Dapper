@@ -3,6 +3,7 @@ using SocialMedia.Core.Entities;
 using SocialMedia.Core.Exceptions;
 using SocialMedia.Core.Interfaces;
 using SocialMedia.Core.QueryFilters;
+using SocialMedia.Infrastructure.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -85,7 +86,35 @@ namespace SocialMedia.Core.Services
 
             return posts;
         }
+        public async Task<IEnumerable<UserDto>> GetUsuariosSinComentariosAsync()
+        {
+            var users = await _unitOfWork.PostRepository.GetUsuariosSinComentariosAsync();
+            return users;
+        }
 
+        public async Task<IEnumerable<CommentDto>> GetComentariosRecientesUsuariosMayoresAsync()
+        {
+            var comments = await _unitOfWork.PostRepository.GetComentariosRecientesUsuariosMayoresAsync();
+            return comments;
+        }
+
+        public async Task<IEnumerable<PostDto>> GetPostsSinComentariosDeUsuariosActivosAsync()
+        {
+            var posts = await _unitOfWork.PostRepository.GetPostsSinComentariosDeUsuariosActivosAsync();
+            return posts;
+        }
+
+        public async Task<IEnumerable<PostMenores>> GetPostsConComentariosDeMenoresAsync()
+        {
+            var posts = await _unitOfWork.PostRepository.GetPostsConComentariosDeMenoresAsync();
+            return posts;
+        }
+
+        public async Task<IEnumerable<DensidadComentarios>> GetDensidadComentariosPorDiaAsync()
+        {
+            var comments = await _unitOfWork.PostRepository.GetDensidadComentariosPorDiaAsync();
+            return comments;
+        }
         public async Task<Post> GetPostAsync(int id)
         {
             //return await _postRepository.GetById(id);
